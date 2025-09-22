@@ -1,1139 +1,1317 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boracay 4D3N Meal Plan</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            margin: 0;
-            padding: 20px;
-        }
-        
-        .main-container {
-            background-color: white;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .header {
-            text-align: center;
-            background: linear-gradient(135deg, #2e8b57 0%, #3cb371 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 15px;
-            margin-bottom: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        
-        .header h1 {
-            margin: 0;
-            font-size: 28px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        .trip-summary {
-            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
-            color: #2d3436;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-            text-align: center;
-            font-weight: bold;
-            border-left: 5px solid #e17055;
-        }
-        
-        .day-container {
-            margin-bottom: 35px;
-            border: 3px solid #00b894;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            background: white;
-        }
-        
-        .day-header {
-            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
-            color: white;
-            text-align: center;
-            font-weight: bold;
-            font-size: 20px;
-            padding: 15px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-        }
-        
-        .meal-section {
-            margin-bottom: 20px;
-        }
-        
-        .meal-header {
-            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
-            color: white;
-            text-align: center;
-            font-weight: bold;
-            font-size: 18px;
-            padding: 12px;
-            margin-bottom: 15px;
-        }
-        
-        .options-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding: 0 15px;
-        }
-        
-        .option-card {
-            flex: 1;
-            min-width: 300px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #f8f9fa;
-        }
-        
-        .option-header {
-            background: linear-gradient(135deg, #e17055 0%, #fd79a8 100%);
-            color: white;
-            text-align: center;
-            font-weight: bold;
-            padding: 10px;
-        }
-        
-        .restaurant-info {
-            background: #74b9ff;
-            color: white;
-            padding: 8px;
-            font-weight: bold;
-            text-align: center;
-            font-size: 14px;
-        }
-        
-        .food-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        .food-table td {
-            padding: 8px;
-            border-bottom: 1px solid #ddd;
-            font-size: 13px;
-        }
-        
-        .food-name {
-            font-weight: bold;
-            color: #2d3436;
-            width: 60%;
-        }
-        
-        .price {
-            font-weight: bold;
-            color: #e17055;
-            text-align: center;
-            width: 20%;
-        }
-        
-        .quantity {
-            text-align: center;
-            width: 20%;
-            color: #636e72;
-        }
-        
-        .total-row {
-            background: linear-gradient(135deg, #55a3ff 0%, #667eea 100%);
-            color: white;
-            font-weight: bold;
-        }
-        
-        .location-badge {
-            display: inline-block;
-            background: #fd79a8;
-            color: white;
-            padding: 3px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: bold;
-            margin-right: 5px;
-        }
-        
-        .distance-badge {
-            display: inline-block;
-            background: #00b894;
-            color: white;
-            padding: 3px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-        
-        .notes-section {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 25px;
-            border-left: 5px solid #00b894;
-        }
-        
-        .notes-section h3 {
-            color: #2d3436;
-            margin-top: 0;
-        }
-        
-        .notes-section ul {
-            color: #636e72;
-        }
-        
-        .notes-section li {
-            margin-bottom: 5px;
-        }
-        
-        .highlight {
-            background: #ffeaa7;
-            padding: 2px 4px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        
-        .budget-summary {
-            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-        
-        @media (max-width: 768px) {
-            .options-container {
-                flex-direction: column;
-            }
-            
-            .option-card {
-                min-width: 100%;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="main-container">
-        <div class="header">
-            <h1>🏝️ BORACAY 4D3N MEAL PLAN 🍽️</h1>
-            <p>📍 Based at Erus Suite Hotel, Station 3 • 10 Pax • ₱3,000 per meal budget</p>
-            <p>✈️ Arriving Day 1 @10AM • Departing Day 4 @4PM</p>
-        </div>
-        
-        <div class="trip-summary">
-            <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
-                <div><strong>📅 TOTAL DAYS:</strong> 4 Days 3 Nights</div>
-                <div><strong>🍽️ MEALS NEEDED:</strong> 7 meals (FREE breakfast included)</div>
-                <div><strong>💰 TOTAL BUDGET:</strong> ₱21,000 for all meals</div>
-                <div><strong>🏨 HOTEL:</strong> Station 3, Main Road (10min walk to beach)</div>
-            </div>
-        </div>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Boracay 4D3N Meal Plan - Accurate Pricing</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				margin: 0;
+				padding: 20px;
+			}
 
-        <!-- DAY 1 -->
-        <div class="day-container">
-            <div class="day-header">
-                🌅 DAY 1 (Arrival Day - 10AM) - NEAR HOTEL FOCUS
-            </div>
-            
-            <!-- Day 1 Lunch -->
-            <div class="meal-section">
-                <div class="meal-header">🍽️ LUNCH (12:00-2:00 PM)</div>
-                <div class="options-container">
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 1: Viveri's Cafe (HIGHLY RECOMMENDED)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 3</span>
-                            <span class="distance-badge">5min walk</span>
-                            Ambulong Road • Hidden gem quality!
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Famous Fried Dumplings (30 pcs)</td>
-                                <td class="price">₱450</td>
-                                <td class="quantity">3 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Chicken Teriyaki Rice Bowl (5)</td>
-                                <td class="price">₱180</td>
-                                <td class="quantity">5 bowls</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Pork Adobo Rice Bowl (5)</td>
-                                <td class="price">₱165</td>
-                                <td class="quantity">5 bowls</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Iced Tea Pitcher (2)</td>
-                                <td class="price">₱120</td>
-                                <td class="quantity">2 pitchers</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,415</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 2: Turkish Kebab BBQ House</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 3</span>
-                            <span class="distance-badge">5min walk</span>
-                            Same street as Viveri's • Authentic Turkish
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Mixed Kebab Platters (5)</td>
-                                <td class="price">₱320</td>
-                                <td class="quantity">5 platters</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Turkish Rice (10 cups)</td>
-                                <td class="price">₱25</td>
-                                <td class="quantity">10 cups</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Turkish Bread (5)</td>
-                                <td class="price">₱40</td>
-                                <td class="quantity">5 pieces</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Turkish Tea (10)</td>
-                                <td class="price">₱35</td>
-                                <td class="quantity">10 cups</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,195</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 3: Eskinita Boracay (Local Filipino)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 3</span>
-                            <span class="distance-badge">8min walk</span>
-                            Home-cooked Filipino meals • Very local
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Adobo Rice Bowls (6)</td>
-                                <td class="price">₱120</td>
-                                <td class="quantity">6 bowls</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Lechon Kawali (2 orders)</td>
-                                <td class="price">₱180</td>
-                                <td class="quantity">2 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Sinigang na Baboy (Large)</td>
-                                <td class="price">₱250</td>
-                                <td class="quantity">1 large</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Extra Rice + Drinks</td>
-                                <td class="price">₱200</td>
-                                <td class="quantity">Mixed</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱1,970</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <!-- Day 1 Dinner -->
-            <div class="meal-section">
-                <div class="meal-header">🌙 DINNER (6:00-8:00 PM)</div>
-                <div class="options-container">
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 1: Station 3 Street Food Area</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 3</span>
-                            <span class="distance-badge">Beach path</span>
-                            Available from 5:00 PM • Authentic local experience
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Grilled Chicken (4 whole)</td>
-                                <td class="price">₱180</td>
-                                <td class="quantity">4 chickens</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Pork BBQ Sticks (30)</td>
-                                <td class="price">₱25</td>
-                                <td class="quantity">30 sticks</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Grilled Fish (3 large)</td>
-                                <td class="price">₱150</td>
-                                <td class="quantity">3 fish</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Rice + Drinks + Sides</td>
-                                <td class="price">₱400</td>
-                                <td class="quantity">For all</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,420</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 2: Cafe Maruja (Beachfront)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 3</span>
-                            <span class="distance-badge">10min walk</span>
-                            Instagram-worthy • Beach vibes • 7:30 AM-12 AM
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Buddha Bowls (5)</td>
-                                <td class="price">₱280</td>
-                                <td class="quantity">5 bowls</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Grilled Chicken Wraps (5)</td>
-                                <td class="price">₱240</td>
-                                <td class="quantity">5 wraps</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Homemade Fries (4 orders)</td>
-                                <td class="price">₱180</td>
-                                <td class="quantity">4 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Smoothies + Coffee</td>
-                                <td class="price">₱100</td>
-                                <td class="quantity">10 drinks</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₹2,820</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 3: Fast Food Combo (Quick & Easy)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 3</span>
-                            <span class="distance-badge">Main road</span>
-                            Jollibee/McDo/KFC nearby • Open late
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Jollibee Family Meals (3)</td>
-                                <td class="price">₱599</td>
-                                <td class="quantity">3 meals</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Extra Chicken (6 pcs)</td>
-                                <td class="price">₱89</td>
-                                <td class="quantity">6 pieces</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Large Drinks (10)</td>
-                                <td class="price">₱49</td>
-                                <td class="quantity">10 drinks</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Desserts (Sundae/Pie)</td>
-                                <td class="price">₱200</td>
-                                <td class="quantity">Mixed</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,823</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="budget-summary">
-                DAY 1 TOTAL: ₱4,835 - ₱5,640 (depending on choices) | BUDGET REMAINING: ₱16,165 - ₱15,360
-            </div>
-        </div>
+			.main-container {
+				background-color: white;
+				border-radius: 15px;
+				padding: 20px;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+				max-width: 1200px;
+				margin: 0 auto;
+			}
 
-        <!-- DAY 2 -->
-        <div class="day-container">
-            <div class="day-header">
-                🏖️ DAY 2 (Full Beach Day) - EXPLORE D'MALL & STATION 2
-            </div>
-            
-            <!-- Day 2 Lunch -->
-            <div class="meal-section">
-                <div class="meal-header">🍽️ LUNCH (12:00-2:00 PM)</div>
-                <div class="options-container">
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 1: Jasper's Tapsilog (SUPER BUDGET)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 2</span>
-                            <span class="distance-badge">Near D'Mall</span>
-                            Since 1995 • Turo-turo style • 6AM-9PM
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Tapsilog Combos (8)</td>
-                                <td class="price">₱85</td>
-                                <td class="quantity">8 combos</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Large Fried Fish (3)</td>
-                                <td class="price">₱75</td>
-                                <td class="quantity">3 fish</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Pork BBQ (15 sticks)</td>
-                                <td class="price">₱25</td>
-                                <td class="quantity">15 sticks</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Extra Rice + Drinks</td>
-                                <td class="price">₱250</td>
-                                <td class="quantity">For all</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱1,405</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 2: Kolai Mangyan Station 2</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 2</span>
-                            <span class="distance-badge">Front of Henann</span>
-                            Local favorite • Group meals • 7AM-1AM
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Fried Chicken (3 whole)</td>
-                                <td class="price">₱390</td>
-                                <td class="quantity">3 chickens</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Sizzling Sisig (2 large)</td>
-                                <td class="price">₱220</td>
-                                <td class="quantity">2 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Bulasing Special (4)</td>
-                                <td class="price">₱80</td>
-                                <td class="quantity">4 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Group Rice + Drinks</td>
-                                <td class="price">₱400</td>
-                                <td class="quantity">For all</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,450</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 3: D'Talipapa Seafood Market</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 2</span>
-                            <span class="distance-badge">D'Mall area</span>
-                            Fresh seafood • Paluto cooking • Market experience
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Fresh Fish (2kg)</td>
-                                <td class="price">₱400</td>
-                                <td class="quantity">2kg fish</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Prawns (1kg)</td>
-                                <td class="price">₱600</td>
-                                <td class="quantity">1kg prawns</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Cooking Fee (Paluto)</td>
-                                <td class="price">₱300</td>
-                                <td class="quantity">All items</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Rice + Vegetables + Drinks</td>
-                                <td class="price">₱400</td>
-                                <td class="quantity">For 10 pax</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱1,700</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <!-- Day 2 Dinner -->
-            <div class="meal-section">
-                <div class="meal-header">🌙 DINNER (6:00-8:00 PM)</div>
-                <div class="options-container">
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 1: Andok's D'Mall (Classic)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">D'MALL</span>
-                            <span class="distance-badge">Center</span>
-                            Most famous branch • Budget traveler tradition
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Litson Manok (3 whole)</td>
-                                <td class="price">₱405</td>
-                                <td class="quantity">3 chickens</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Kawali Royale (2 orders)</td>
-                                <td class="price">₱391</td>
-                                <td class="quantity">2 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Rice Toppings (6)</td>
-                                <td class="price">₱70</td>
-                                <td class="quantity">6 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Extra Rice + Drinks</td>
-                                <td class="price">₱350</td>
-                                <td class="quantity">For all</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,348</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 2: Mang Inasal + Mix</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 2</span>
-                            <span class="distance-badge">D'Mall & CityMall</span>
-                            Chicken Inasal specialist • Unli rice option
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Chicken Inasal (10 pcs)</td>
-                                <td class="price">₱139</td>
-                                <td class="quantity">10 pieces</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Pork Sisig (3 orders)</td>
-                                <td class="price">₱149</td>
-                                <td class="quantity">3 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Unli Rice (10 pax)</td>
-                                <td class="price">₱29</td>
-                                <td class="quantity">10 unli</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Halo-halo + Drinks</td>
-                                <td class="price">₱300</td>
-                                <td class="quantity">Mixed</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,537</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 3: Mixed D'Mall Food Court</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">D'MALL</span>
-                            <span class="distance-badge">Food court area</span>
-                            Variety of choices • Everyone picks their own
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Per Person Budget</td>
-                                <td class="price">₱250</td>
-                                <td class="quantity">10 people</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Options: Korean, Japanese</td>
-                                <td class="price">Varies</td>
-                                <td class="quantity">Individual</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Pizza, Chinese, Filipino</td>
-                                <td class="price">Varies</td>
-                                <td class="quantity">Individual</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Group Drinks/Dessert</td>
-                                <td class="price">₱500</td>
-                                <td class="quantity">Shared</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱3,000</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="budget-summary">
-                DAY 2 TOTAL: ₱3,753 - ₱5,537 | RUNNING TOTAL: ₱8,588 - ₱11,177 | BUDGET REMAINING: ₱12,412 - ₱9,823
-            </div>
-        </div>
+			.header {
+				text-align: center;
+				background: linear-gradient(135deg, #2e8b57 0%, #3cb371 100%);
+				color: white;
+				padding: 25px;
+				border-radius: 15px;
+				margin-bottom: 25px;
+				box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+			}
 
-        <!-- DAY 3 -->
-        <div class="day-container">
-            <div class="day-header">
-                🌊 DAY 3 (Adventure Day) - STATION 1 & MIXED AREAS
-            </div>
-            
-            <!-- Day 3 Lunch -->
-            <div class="meal-section">
-                <div class="meal-header">🍽️ LUNCH (12:00-2:00 PM)</div>
-                <div class="options-container">
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 1: No. 6 Barbeque (Station 2)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 2</span>
-                            <span class="distance-badge">Main road</span>
-                            Newly opened • Grilled specialties • Filipino style
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Chicken Inasal (8 pcs w/ unli rice)</td>
-                                <td class="price">₱160</td>
-                                <td class="quantity">8 pieces</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Grilled Pork Liempo (6 pcs w/ rice)</td>
-                                <td class="price">₱180</td>
-                                <td class="quantity">6 pieces</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Extra Unli Rice (2 more)</td>
-                                <td class="price">₱29</td>
-                                <td class="quantity">2 unli</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Drinks + Sides</td>
-                                <td class="price">₱200</td>
-                                <td class="quantity">For all</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,418</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 2: Buffet Lunch Experience</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 2</span>
-                            <span class="distance-badge">Henann/Resort area</span>
-                            Special treat • Worth the splurge • ₱699/head
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Henann Sea Breeze Buffet</td>
-                                <td class="price">₱699</td>
-                                <td class="quantity">10 people</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Service Charge (12%)</td>
-                                <td class="price">₱839</td>
-                                <td class="quantity">Added</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">OVER BUDGET</td>
-                                <td class="price">-₱4,529</td>
-                                <td class="quantity">Need extra</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Alternative: Split in 2 groups</td>
-                                <td class="price">₱1,538</td>
-                                <td class="quantity">5 people</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>BETTER CHOICE: 5 PAX ONLY</strong></td>
-                                <td colspan="2"><strong>₱3,076</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 3: Station 1 Beach Lunch</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 1</span>
-                            <span class="distance-badge">Premium area</span>
-                            Beach setting • Higher prices but great view
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Beach Club Combo Meals (5)</td>
-                                <td class="price">₱450</td>
-                                <td class="quantity">5 combos</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Shared Platters (2 large)</td>
-                                <td class="price">₱650</td>
-                                <td class="quantity">2 platters</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Fresh Fruit Shakes (10)</td>
-                                <td class="price">₱120</td>
-                                <td class="quantity">10 shakes</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Service charge</td>
-                                <td class="price">₱350</td>
-                                <td class="quantity">10-12%</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱3,900</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <!-- Day 3 Dinner -->
-            <div class="meal-section">
-                <div class="meal-header">🌙 DINNER (6:00-8:00 PM)</div>
-                <div class="options-container">
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 1: PLato D' Boracay (Seafood)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 1-2</span>
-                            <span class="distance-badge">Border area</span>
-                            Beside Astoria • Seafood dishes • 11:30 AM-9:30 PM
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Chili Crabs (1 order)</td>
-                                <td class="price">₱800</td>
-                                <td class="quantity">Large</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Buttered Prawns (2 orders)</td>
-                                <td class="price">₱400</td>
-                                <td class="quantity">2 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Pork Sinigang (1 large)</td>
-                                <td class="price">₱350</td>
-                                <td class="quantity">For sharing</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Rice + Vegetables + Drinks</td>
-                                <td class="price">₱500</td>
-                                <td class="quantity">For 10</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,850</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 2: Beachside Ihaw-Ihaw</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">ALL STATIONS</span>
-                            <span class="distance-badge">Beach areas</span>
-                            Evening street food • Grilled seafood & meat
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Grilled Fish (4 large)</td>
-                                <td class="price">₱200</td>
-                                <td class="quantity">4 fish</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Grilled Squid (8 medium)</td>
-                                <td class="price">₱80</td>
-                                <td class="quantity">8 pieces</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Pork BBQ (25 sticks)</td>
-                                <td class="price">₱25</td>
-                                <td class="quantity">25 sticks</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Rice + Drinks + Sides</td>
-                                <td class="price">₱500</td>
-                                <td class="quantity">For all</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,565</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 3: Mixed International</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">D'MALL</span>
-                            <span class="distance-badge">Various spots</span>
-                            Try different cuisines • Split group if needed
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Meze Wrap (Mediterranean)</td>
-                                <td class="price">₱200</td>
-                                <td class="quantity">4 people</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Korean/Japanese (3 people)</td>
-                                <td class="price">₱300</td>
-                                <td class="quantity">3 people</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Italian Pizza (3 people)</td>
-                                <td class="price">₱250</td>
-                                <td class="quantity">3 people</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Group Dessert + Drinks</td>
-                                <td class="price">₱500</td>
-                                <td class="quantity">For all</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,750</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="budget-summary">
-                DAY 3 TOTAL: ₱4,983 - ₱6,650 | RUNNING TOTAL: ₱13,571 - ₱17,827 | BUDGET REMAINING: ₱7,429 - ₱3,173
-            </div>
-        </div>
+			.trip-summary {
+				background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+				color: #2d3436;
+				padding: 20px;
+				border-radius: 10px;
+				margin-bottom: 25px;
+				text-align: center;
+				font-weight: bold;
+				border-left: 5px solid #e17055;
+			}
 
-        <!-- DAY 4 -->
-        <div class="day-container">
-            <div class="day-header">
-                ✈️ DAY 4 (Departure Day) - FINAL MEAL BEFORE FLIGHT @4PM
-            </div>
-            
-            <!-- Day 4 Lunch Only -->
-            <div class="meal-section">
-                <div class="meal-header">🍽️ FINAL LUNCH (11:00 AM-1:00 PM)</div>
-                <div class="options-container">
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 1: Back to Erus Area (Easy)</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">STATION 3</span>
-                            <span class="distance-badge">Near hotel</span>
-                            Close to hotel for easy checkout • No rush
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Eskinita Mixed Platters</td>
-                                <td class="price">₱1,200</td>
-                                <td class="quantity">Big portions</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Turkish Kebab Wraps (10)</td>
-                                <td class="price">₱180</td>
-                                <td class="quantity">10 wraps</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Final Buko drinks (10)</td>
-                                <td class="price">₱50</td>
-                                <td class="quantity">10 drinks</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Pasalubong snacks</td>
-                                <td class="price">₱300</td>
-                                <td class="quantity">For travel</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱3,000</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 2: D'Mall Final Feast</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">D'MALL</span>
-                            <span class="distance-badge">15min to hotel</span>
-                            Final shopping + eating • Souvenir area
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Andok's Family Pack (Final)</td>
-                                <td class="price">₱800</td>
-                                <td class="quantity">2 packs</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Halo Mango Ice Cups (10)</td>
-                                <td class="price">₱250</td>
-                                <td class="quantity">10 cups</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Ice Flakes Sharing (5 orders)</td>
-                                <td class="price">₱300</td>
-                                <td class="quantity">5 orders</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Travel snacks + drinks</td>
-                                <td class="price">₱400</td>
-                                <td class="quantity">For plane</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,650</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                    <div class="option-card">
-                        <div class="option-header">OPTION 3: Airport Area Early</div>
-                        <div class="restaurant-info">
-                            <span class="location-badge">JETTY PORT</span>
-                            <span class="distance-badge">Near departure</span>
-                            Eat near jetty port • Early departure prep
-                        </div>
-                        <table class="food-table">
-                            <tr>
-                                <td class="food-name">Port Area Filipino Meals</td>
-                                <td class="price">₱150</td>
-                                <td class="quantity">10 meals</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Packed Lunch Boxes</td>
-                                <td class="price">₱120</td>
-                                <td class="quantity">10 boxes</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Drinks for travel</td>
-                                <td class="price">₱200</td>
-                                <td class="quantity">For trip</td>
-                            </tr>
-                            <tr>
-                                <td class="food-name">Emergency snacks</td>
-                                <td class="price">₱300</td>
-                                <td class="quantity">In case</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td><strong>TOTAL FOR 10 PAX</strong></td>
-                                <td colspan="2"><strong>₱2,400</strong></td>
-                            </tr>
-                        </table>
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="budget-summary">
-                DAY 4 TOTAL: ₱2,400 - ₱3,000 | GRAND TOTAL: ₱15,971 - ₱20,827 | BUDGET SAVED: ₱5,029 - ₱173
-            </div>
-        </div>
+			.day-container {
+				margin-bottom: 35px;
+				border: 3px solid #00b894;
+				border-radius: 12px;
+				overflow: hidden;
+				box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+				background: white;
+			}
 
-        <!-- FINAL SUMMARY & TIPS -->
-        <div class="notes-section">
-            <h3>🎯 FINAL BUDGET BREAKDOWN:</h3>
-            <div class="budget-summary" style="margin: 15px 0;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div>
-                        <strong>📊 BUDGET ALLOCATION:</strong><br>
-                        • Total Budget: ₱21,000<br>
-                        • Estimated Spend: ₱15,971 - ₱20,827<br>
-                        • Potential Savings: ₱173 - ₱5,029
-                    </div>
-                    <div>
-                        <strong>🏆 BEST VALUE MEALS:</strong><br>
-                        • Jasper's Tapsilog: ₱1,405 for 10 pax<br>
-                        • Street Food Combo: ₱2,420 for 10 pax<br>
-                        • Viveri's Cafe: ₱2,415 for 10 pax
-                    </div>
-                </div>
-            </div>
-            
-            <h3>📍 LOCATION STRATEGY:</h3>
-            <ul>
-                <li><span class="highlight">Day 1</span>: Stay near Station 3 (your hotel area) for easy settling in</li>
-                <li><span class="highlight">Day 2</span>: Explore D'Mall & Station 2 (most budget options + shopping)</li>
-                <li><span class="highlight">Day 3</span>: Adventure day with Station 1 experience + mixed areas</li>
-                <li><span class="highlight">Day 4</span>: Back to familiar spots near hotel for easy departure</li>
-            </ul>
-            
-            <h3>💰 MONEY-SAVING HACKS:</h3>
-            <ul>
-                <li><strong>Group Orders:</strong> Always ask for "family size" or "group meals" - cheaper per person</li>
-                <li><strong>Rice Strategy:</strong> Order extra rice separately rather than individual combo meals</li>
-                <li><strong>Drink Smart:</strong> Buy drinks from convenience stores, not restaurants (save ₱20-30 per drink)</li>
-                <li><strong>Street Food Timing:</strong> Ihaw-ihaw stalls open around 5-6 PM with best prices</li>
-                <li><strong>Happy Hour:</strong> Some restaurants offer discounts 3-5 PM</li>
-                <li><strong>Sharing is Caring:</strong> 2-3 people can share most Filipino rice meals</li>
-            </ul>
-            
-            <h3>⚠️ IMPORTANT REMINDERS:</h3>
-            <ul>
-                <li><strong>Service Charge:</strong> Most restaurants charge 7-12% service charge (budget extra ₱200-400 per meal)</li>
-                <li><strong>VAT:</strong> Some prices displayed don't include VAT - ask "Is this VAT inclusive?"</li>
-                <li><strong>Peak Hours:</strong> 12-2 PM lunch and 7-9 PM dinner are crowded - go early or late</li>
-                <li><strong>Cash Payment:</strong> Most budget places prefer cash - bring enough small bills</li>
-                <li><strong>Group Discounts:</strong> Some places give discounts for 10+ pax - always ask!</li>
-                <li><strong>Weather Backup:</strong> Have indoor restaurant options in case of rain</li>
-            </ul>
-            
-            <h3>📱 PRO TIPS:</h3>
-            <ul>
-                <li><strong>Download Apps:</strong> GrabFood, Foodpanda for delivery to hotel (when tired)</li>
-                <li><strong>Language Help:</strong> "Para sa sampu po" = "For ten people please"</li>
-                <li><strong>Tricycle Rides:</strong> ₱15-25 per ride around the island - budget ₱500/day for transport</li>
-                <li><strong>Water:</strong> Buy 1.5L bottles from stores (₱25-35) vs restaurant water (₱50-80)</li>
-                <li><strong>Baon Strategy:</strong> Pack crackers/snacks from 7-Eleven for emergency hunger</li>
-            </ul>
-            
-            <div style="background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%); color: white; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; margin-top: 20px;">
-                🎉 ENJOY YOUR BORACAY FOOD ADVENTURE! 
-                <br>You're all set with options for every budget and craving! 🏝️🍽️
-            </div>
-        </div>
-    </div>
-</body>
+			.day-header {
+				background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+				color: white;
+				text-align: center;
+				font-weight: bold;
+				font-size: 20px;
+				padding: 15px;
+			}
+
+			.meal-section {
+				margin-bottom: 20px;
+			}
+
+			.meal-header {
+				background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+				color: white;
+				text-align: center;
+				font-weight: bold;
+				font-size: 18px;
+				padding: 12px;
+				margin-bottom: 15px;
+			}
+
+			.options-container {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 15px;
+				padding: 0 15px;
+			}
+
+			.option-card {
+				flex: 1;
+				min-width: 300px;
+				border: 2px solid #ddd;
+				border-radius: 8px;
+				overflow: hidden;
+				background: #f8f9fa;
+			}
+
+			.option-header {
+				background: linear-gradient(135deg, #e17055 0%, #fd79a8 100%);
+				color: white;
+				text-align: center;
+				font-weight: bold;
+				padding: 10px;
+			}
+
+			.restaurant-info {
+				background: #74b9ff;
+				color: white;
+				padding: 8px;
+				font-weight: bold;
+				text-align: center;
+				font-size: 14px;
+			}
+
+			.food-table {
+				width: 100%;
+				border-collapse: collapse;
+			}
+
+			.food-table td {
+				padding: 6px 8px;
+				border-bottom: 1px solid #ddd;
+				font-size: 13px;
+				vertical-align: top;
+			}
+
+			.item-name {
+				font-weight: bold;
+				color: #2d3436;
+				width: 45%;
+			}
+
+			.unit-price {
+				font-weight: bold;
+				color: #e17055;
+				text-align: center;
+				width: 15%;
+			}
+
+			.quantity {
+				text-align: center;
+				width: 10%;
+				color: #636e72;
+				font-size: 12px;
+			}
+
+			.calculation {
+				text-align: center;
+				width: 20%;
+				color: #636e72;
+				font-size: 11px;
+			}
+
+			.subtotal {
+				text-align: center;
+				width: 10%;
+				font-weight: bold;
+				color: #2d3436;
+			}
+
+			.total-row {
+				background: linear-gradient(135deg, #55a3ff 0%, #667eea 100%);
+				color: white;
+				font-weight: bold;
+			}
+
+			.table-header {
+				background: #e9ecef;
+				font-weight: bold;
+				font-size: 11px;
+				text-align: center;
+				color: #495057;
+			}
+
+			.location-badge {
+				display: inline-block;
+				background: #fd79a8;
+				color: white;
+				padding: 3px 8px;
+				border-radius: 12px;
+				font-size: 11px;
+				font-weight: bold;
+				margin-right: 5px;
+			}
+
+			.distance-badge {
+				display: inline-block;
+				background: #00b894;
+				color: white;
+				padding: 3px 8px;
+				border-radius: 12px;
+				font-size: 11px;
+				font-weight: bold;
+			}
+
+			.budget-summary {
+				background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+				color: white;
+				padding: 15px;
+				border-radius: 8px;
+				text-align: center;
+				font-weight: bold;
+				margin: 10px 0;
+			}
+
+			.notes-section {
+				background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+				padding: 20px;
+				border-radius: 10px;
+				margin-top: 25px;
+				border-left: 5px solid #00b894;
+			}
+
+			@media (max-width: 768px) {
+				.options-container {
+					flex-direction: column;
+				}
+
+				.option-card {
+					min-width: 100%;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="main-container">
+			<div class="header">
+				<h1>🏝️ BORACAY 4D3N MEAL PLAN 🍽️</h1>
+				<p>📍 Erus Suite Hotel, Station 3 • 10 Pax • ₱3,000 per meal budget</p>
+				<p>✈️ Arriving Day 1 @10AM • Departing Day 4 @4PM</p>
+				<p>
+					<strong>🧮 ACCURATE PRICING: Unit Price × Quantity = Subtotal</strong>
+				</p>
+			</div>
+
+			<div class="trip-summary">
+				<div
+					style="
+						display: grid;
+						grid-template-columns: 1fr 1fr 1fr;
+						gap: 20px;
+						align-items: center;
+					">
+					<div>
+						<strong>📅 TOTAL MEALS:</strong> 7 meals needed<br />(FREE breakfast
+						included)
+					</div>
+					<div>
+						<strong>💰 TOTAL BUDGET:</strong> ₱21,000<br />(₱3,000 × 7 meals)
+					</div>
+					<div>
+						<strong>🏨 BASE LOCATION:</strong> Station 3<br />10min walk to
+						beach
+					</div>
+				</div>
+			</div>
+
+			<!-- DAY 1 -->
+			<div class="day-container">
+				<div class="day-header">🌅 DAY 1 (Arrival 10AM) - NEAR HOTEL FOCUS</div>
+
+				<!-- Day 1 Lunch -->
+				<div class="meal-section">
+					<div class="meal-header">🍽️ LUNCH (12:00-2:00 PM)</div>
+					<div class="options-container">
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 1: Jasper's Tapsilog (BEST BUDGET)
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 2</span>
+								<span class="distance-badge">15min tricycle</span>
+								Since 1995 • Turo-turo style • 6AM-9PM
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Tapsilog Combo</td>
+									<td class="unit-price">₱85</td>
+									<td class="quantity">6</td>
+									<td class="calculation">₱85 × 6</td>
+									<td class="subtotal">₱510</td>
+								</tr>
+								<tr>
+									<td class="item-name">Fried Fish (Large)</td>
+									<td class="unit-price">₱55</td>
+									<td class="quantity">4</td>
+									<td class="calculation">₱55 × 4</td>
+									<td class="subtotal">₱220</td>
+								</tr>
+								<tr>
+									<td class="item-name">Extra Rice</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">8</td>
+									<td class="calculation">₱15 × 8</td>
+									<td class="subtotal">₱120</td>
+								</tr>
+								<tr>
+									<td class="item-name">Soft Drinks</td>
+									<td class="unit-price">₱25</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱25 × 10</td>
+									<td class="subtotal">₱250</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱1,100</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">OPTION 2: Kolai Mangyan Station 2</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 2</span>
+								<span class="distance-badge">15min tricycle</span>
+								Front of Henann • Local favorite • 7AM-1AM
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Group Meal (Good for 4-5)</td>
+									<td class="unit-price">₱300</td>
+									<td class="quantity">2</td>
+									<td class="calculation">₱300 × 2</td>
+									<td class="subtotal">₱600</td>
+								</tr>
+								<tr>
+									<td class="item-name">Sinigang na Baboy</td>
+									<td class="unit-price">₱120</td>
+									<td class="quantity">1</td>
+									<td class="calculation">₱120 × 1</td>
+									<td class="subtotal">₱120</td>
+								</tr>
+								<tr>
+									<td class="item-name">Extra Rice</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">5</td>
+									<td class="calculation">₱15 × 5</td>
+									<td class="subtotal">₱75</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks</td>
+									<td class="unit-price">₱30</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱30 × 10</td>
+									<td class="subtotal">₱300</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱1,095</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 3: Station 3 Local Eateries
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 3</span>
+								<span class="distance-badge">5-10min walk</span>
+								Multiple small eateries • Very local prices
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Meat Viand</td>
+									<td class="unit-price">₱40</td>
+									<td class="quantity">8</td>
+									<td class="calculation">₱40 × 8</td>
+									<td class="subtotal">₱320</td>
+								</tr>
+								<tr>
+									<td class="item-name">Fish Viand</td>
+									<td class="unit-price">₱35</td>
+									<td class="quantity">6</td>
+									<td class="calculation">₱35 × 6</td>
+									<td class="subtotal">₱210</td>
+								</tr>
+								<tr>
+									<td class="item-name">Vegetable Viand</td>
+									<td class="unit-price">₱30</td>
+									<td class="quantity">4</td>
+									<td class="calculation">₱30 × 4</td>
+									<td class="subtotal">₱120</td>
+								</tr>
+								<tr>
+									<td class="item-name">Rice</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">16</td>
+									<td class="calculation">₱15 × 16</td>
+									<td class="subtotal">₱240</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks</td>
+									<td class="unit-price">₱20</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱20 × 10</td>
+									<td class="subtotal">₱200</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱1,090</strong></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<!-- Day 1 Dinner -->
+				<div class="meal-section">
+					<div class="meal-header">🌙 DINNER (6:00-8:00 PM)</div>
+					<div class="options-container">
+						<div class="option-card">
+							<div class="option-header">OPTION 1: Street Food Experience</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 3</span>
+								<span class="distance-badge">Beach path</span>
+								Available from 5PM • Best prices • Local experience
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Grilled Chicken (whole)</td>
+									<td class="unit-price">₱180</td>
+									<td class="quantity">4</td>
+									<td class="calculation">₱180 × 4</td>
+									<td class="subtotal">₱720</td>
+								</tr>
+								<tr>
+									<td class="item-name">Pork BBQ</td>
+									<td class="unit-price">₱25</td>
+									<td class="quantity">20</td>
+									<td class="calculation">₱25 × 20</td>
+									<td class="subtotal">₱500</td>
+								</tr>
+								<tr>
+									<td class="item-name">Grilled Fish</td>
+									<td class="unit-price">₱80</td>
+									<td class="quantity">6</td>
+									<td class="calculation">₱80 × 6</td>
+									<td class="subtotal">₱480</td>
+								</tr>
+								<tr>
+									<td class="item-name">Rice</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">15</td>
+									<td class="calculation">₱15 × 15</td>
+									<td class="subtotal">₱225</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks & Extras</td>
+									<td class="unit-price">₱35</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱35 × 10</td>
+									<td class="subtotal">₱350</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,275</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">OPTION 2: Andok's Mixed Branch</div>
+							<div class="restaurant-info">
+								<span class="location-badge">MAIN ROAD</span>
+								<span class="distance-badge">5min walk</span>
+								Famous Filipino chicken • Multiple branches
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Litson Manok (whole)</td>
+									<td class="unit-price">₱450</td>
+									<td class="quantity">3</td>
+									<td class="calculation">₱450 × 3</td>
+									<td class="subtotal">₱1,350</td>
+								</tr>
+								<tr>
+									<td class="item-name">Dokito Meal</td>
+									<td class="unit-price">₱120</td>
+									<td class="quantity">4</td>
+									<td class="calculation">₱120 × 4</td>
+									<td class="subtotal">₱480</td>
+								</tr>
+								<tr>
+									<td class="item-name">Rice Toppings</td>
+									<td class="unit-price">₱75</td>
+									<td class="quantity">6</td>
+									<td class="calculation">₱75 × 6</td>
+									<td class="subtotal">₱450</td>
+								</tr>
+								<tr>
+									<td class="item-name">Extra Rice</td>
+									<td class="unit-price">₱25</td>
+									<td class="quantity">8</td>
+									<td class="calculation">₱25 × 8</td>
+									<td class="subtotal">₱200</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks</td>
+									<td class="unit-price">₱30</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱30 × 10</td>
+									<td class="subtotal">₱300</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,780</strong></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<div class="budget-summary">
+					DAY 1 TOTAL: ₱2,190 - ₱5,055 (range of all options)<br />
+					BUDGET REMAINING: ₱17,945 - ₱15,810
+				</div>
+			</div>
+
+			<!-- DAY 2 -->
+			<div class="day-container">
+				<div class="day-header">
+					🏖️ DAY 2 (Full Beach Day) - D'MALL & STATION 2 EXPLORATION
+				</div>
+
+				<!-- Day 2 Lunch -->
+				<div class="meal-section">
+					<div class="meal-header">🍽️ LUNCH (12:00-2:00 PM)</div>
+					<div class="options-container">
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 1: Kolai Mangyan Bilao Special
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 2</span>
+								<span class="distance-badge">Front of Henann</span>
+								Group meals perfect for 10 pax • 7AM-1AM
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Bilao Combo (feeds 8-10)</td>
+									<td class="unit-price">₱1,800</td>
+									<td class="quantity">1</td>
+									<td class="calculation">₱1,800 × 1</td>
+									<td class="subtotal">₱1,800</td>
+								</tr>
+								<tr>
+									<td class="item-name">Extra Sisig</td>
+									<td class="unit-price">₱150</td>
+									<td class="quantity">2</td>
+									<td class="calculation">₱150 × 2</td>
+									<td class="subtotal">₱300</td>
+								</tr>
+								<tr>
+									<td class="item-name">Extra Rice</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱15 × 10</td>
+									<td class="subtotal">₱150</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks</td>
+									<td class="unit-price">₱30</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱30 × 10</td>
+									<td class="subtotal">₱300</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,550</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 2: D'Talipapa Seafood Market
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 2</span>
+								<span class="distance-badge">D'Mall area</span>
+								Fresh seafood • Paluto cooking • Market experience
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Fresh Fish (per kg)</td>
+									<td class="unit-price">₱250</td>
+									<td class="quantity">3</td>
+									<td class="calculation">₱250 × 3kg</td>
+									<td class="subtotal">₱750</td>
+								</tr>
+								<tr>
+									<td class="item-name">Medium Prawns (per kg)</td>
+									<td class="unit-price">₱400</td>
+									<td class="quantity">2</td>
+									<td class="calculation">₱400 × 2kg</td>
+									<td class="subtotal">₱800</td>
+								</tr>
+								<tr>
+									<td class="item-name">Cooking Fee (Paluto)</td>
+									<td class="unit-price">₱100</td>
+									<td class="quantity">5</td>
+									<td class="calculation">₱100 × 5 dishes</td>
+									<td class="subtotal">₱500</td>
+								</tr>
+								<tr>
+									<td class="item-name">Rice & Vegetables</td>
+									<td class="unit-price">₱200</td>
+									<td class="quantity">1</td>
+									<td class="calculation">₱200 × 1 set</td>
+									<td class="subtotal">₱200</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks</td>
+									<td class="unit-price">₱25</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱25 × 10</td>
+									<td class="subtotal">₱250</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,500</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">OPTION 3: Multiple Mini Meals</div>
+							<div class="restaurant-info">
+								<span class="location-badge">VARIOUS</span>
+								<span class="distance-badge">D'Mall area</span>
+								Mix from different stalls • Try variety
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Tilapia 'N Chips Promo</td>
+									<td class="unit-price">₱99</td>
+									<td class="quantity">5</td>
+									<td class="calculation">₱99 × 5 sets</td>
+									<td class="subtotal">₱495</td>
+								</tr>
+								<tr>
+									<td class="item-name">Chori Burger</td>
+									<td class="unit-price">₱50</td>
+									<td class="quantity">8</td>
+									<td class="calculation">₱50 × 8</td>
+									<td class="subtotal">₱400</td>
+								</tr>
+								<tr>
+									<td class="item-name">Extra Rice</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱15 × 10</td>
+									<td class="subtotal">₱150</td>
+								</tr>
+								<tr>
+									<td class="item-name">Fresh Fruit Shakes</td>
+									<td class="unit-price">₱60</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱60 × 10</td>
+									<td class="subtotal">₱600</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱1,645</strong></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<!-- Day 2 Dinner -->
+				<div class="meal-section">
+					<div class="meal-header">🌙 DINNER (6:00-8:00 PM)</div>
+					<div class="options-container">
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 1: Andok's D'Mall (Classic)
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">D'MALL</span>
+								<span class="distance-badge">Center</span>
+								Most famous branch • Budget traveler tradition
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Litson Manok (whole)</td>
+									<td class="unit-price">₱450</td>
+									<td class="quantity">3</td>
+									<td class="calculation">₱450 × 3</td>
+									<td class="subtotal">₱1,350</td>
+								</tr>
+								<tr>
+									<td class="item-name">Kawali Royale</td>
+									<td class="unit-price">₱420</td>
+									<td class="quantity">2</td>
+									<td class="calculation">₱420 × 2</td>
+									<td class="subtotal">₱840</td>
+								</tr>
+								<tr>
+									<td class="item-name">Rice Toppings</td>
+									<td class="unit-price">₱75</td>
+									<td class="quantity">8</td>
+									<td class="calculation">₱75 × 8</td>
+									<td class="subtotal">₱600</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks</td>
+									<td class="unit-price">₱30</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱30 × 10</td>
+									<td class="subtotal">₱300</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱3,090</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">OPTION 2: Mixed Street Food</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 2</span>
+								<span class="distance-badge">Various spots</span>
+								Evening ihaw-ihaw • Best value for money
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Grilled Fish (large)</td>
+									<td class="unit-price">₱120</td>
+									<td class="quantity">5</td>
+									<td class="calculation">₱120 × 5</td>
+									<td class="subtotal">₱600</td>
+								</tr>
+								<tr>
+									<td class="item-name">Chicken Wings</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">25</td>
+									<td class="calculation">₱15 × 25</td>
+									<td class="subtotal">₱375</td>
+								</tr>
+								<tr>
+									<td class="item-name">Pork BBQ</td>
+									<td class="unit-price">₱25</td>
+									<td class="quantity">20</td>
+									<td class="calculation">₱25 × 20</td>
+									<td class="subtotal">₱500</td>
+								</tr>
+								<tr>
+									<td class="item-name">Grilled Squid</td>
+									<td class="unit-price">₱60</td>
+									<td class="quantity">8</td>
+									<td class="calculation">₱60 × 8</td>
+									<td class="subtotal">₱480</td>
+								</tr>
+								<tr>
+									<td class="item-name">Rice & Drinks</td>
+									<td class="unit-price">₱35</td>
+									<td class="quantity">15</td>
+									<td class="calculation">₱35 × 15</td>
+									<td class="subtotal">₱525</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,480</strong></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<div class="budget-summary">
+					DAY 2 TOTAL: ₱4,125 - ₱5,640<br />
+					RUNNING TOTAL: ₱6,315 - ₱10,695 | BUDGET REMAINING: ₱14,685 - ₱10,305
+				</div>
+			</div>
+
+			<!-- DAY 3 -->
+			<div class="day-container">
+				<div class="day-header">
+					🌊 DAY 3 (Adventure Day) - STATION 1 EXPERIENCE & MIXED AREAS
+				</div>
+
+				<!-- Day 3 Lunch -->
+				<div class="meal-section">
+					<div class="meal-header">🍽️ LUNCH (12:00-2:00 PM)</div>
+					<div class="options-container">
+						<div class="option-card">
+							<div class="option-header">OPTION 1: Sensi's Pares + Extra</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 2</span>
+								<span class="distance-badge">Main road</span>
+								Best pares in Boracay • With unli rice • 8AM until sold out
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Beef Pares w/ Unli Rice</td>
+									<td class="unit-price">₱175</td>
+									<td class="quantity">8</td>
+									<td class="calculation">₱175 × 8</td>
+									<td class="subtotal">₱1,400</td>
+								</tr>
+								<tr>
+									<td class="item-name">Tapsilog</td>
+									<td class="unit-price">₱95</td>
+									<td class="quantity">2</td>
+									<td class="calculation">₱95 × 2</td>
+									<td class="subtotal">₱190</td>
+								</tr>
+								<tr>
+									<td class="item-name">Tokwa't Baboy</td>
+									<td class="unit-price">₱80</td>
+									<td class="quantity">2</td>
+									<td class="calculation">₱80 × 2</td>
+									<td class="subtotal">₱160</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks</td>
+									<td class="unit-price">₱25</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱25 × 10</td>
+									<td class="subtotal">₱250</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,000</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">OPTION 2: Station 1 Beach Lunch</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 1</span>
+								<span class="distance-badge">Premium area</span>
+								Beach setting • Higher prices but great view • Service charge
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Beach Club Combo</td>
+									<td class="unit-price">₱350</td>
+									<td class="quantity">6</td>
+									<td class="calculation">₱350 × 6</td>
+									<td class="subtotal">₱2,100</td>
+								</tr>
+								<tr>
+									<td class="item-name">Shared Seafood Platter</td>
+									<td class="unit-price">₱450</td>
+									<td class="quantity">2</td>
+									<td class="calculation">₱450 × 2</td>
+									<td class="subtotal">₱900</td>
+								</tr>
+								<tr>
+									<td class="item-name">Fresh Fruit Shakes</td>
+									<td class="unit-price">₱120</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱120 × 10</td>
+									<td class="subtotal">₱1,200</td>
+								</tr>
+								<tr>
+									<td class="item-name">Service Charge (10%)</td>
+									<td class="unit-price">₱420</td>
+									<td class="quantity">1</td>
+									<td class="calculation">₱4,200 × 10%</td>
+									<td class="subtotal">₱420</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱4,620</strong></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<!-- Day 3 Dinner -->
+				<div class="meal-section">
+					<div class="meal-header">🌙 DINNER (6:00-8:00 PM)</div>
+					<div class="options-container">
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 1: Back to Station 3 Budget
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 3</span>
+								<span class="distance-badge">Near hotel</span>
+								Multiple local eateries • Walking distance • Very affordable
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Grilled Chicken (whole)</td>
+									<td class="unit-price">₱180</td>
+									<td class="quantity">4</td>
+									<td class="calculation">₱180 × 4</td>
+									<td class="subtotal">₱720</td>
+								</tr>
+								<tr>
+									<td class="item-name">Grilled Fish</td>
+									<td class="unit-price">₱80</td>
+									<td class="quantity">5</td>
+									<td class="calculation">₱80 × 5</td>
+									<td class="subtotal">₱400</td>
+								</tr>
+								<tr>
+									<td class="item-name">Pork BBQ</td>
+									<td class="unit-price">₱25</td>
+									<td class="quantity">15</td>
+									<td class="calculation">₱25 × 15</td>
+									<td class="subtotal">₱375</td>
+								</tr>
+								<tr>
+									<td class="item-name">Rice</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">15</td>
+									<td class="calculation">₱15 × 15</td>
+									<td class="subtotal">₱225</td>
+								</tr>
+								<tr>
+									<td class="item-name">Drinks & Extras</td>
+									<td class="unit-price">₱30</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱30 × 10</td>
+									<td class="subtotal">₱300</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,020</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 2: Mixed International D'Mall
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">D'MALL</span>
+								<span class="distance-badge">Various spots</span>
+								Split group • Try different cuisines • Individual orders
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Per Person Budget</td>
+									<td class="unit-price">₱280</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱280 × 10</td>
+									<td class="subtotal">₱2,800</td>
+								</tr>
+								<tr>
+									<td class="item-name">Options: Korean, Japanese</td>
+									<td class="unit-price">-</td>
+									<td class="quantity">-</td>
+									<td class="calculation">Individual choice</td>
+									<td class="subtotal">-</td>
+								</tr>
+								<tr>
+									<td class="item-name">Pizza, Mediterranean, Filipino</td>
+									<td class="unit-price">-</td>
+									<td class="quantity">-</td>
+									<td class="calculation">Individual choice</td>
+									<td class="subtotal">-</td>
+								</tr>
+								<tr>
+									<td class="item-name">Group Dessert</td>
+									<td class="unit-price">₱200</td>
+									<td class="quantity">1</td>
+									<td class="calculation">₱200 × 1</td>
+									<td class="subtotal">₱200</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱3,000</strong></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<div class="budget-summary">
+					DAY 3 TOTAL: ₱4,020 - ₱7,620 (Expensive Station 1 option pushes over
+					budget)<br />
+					RUNNING TOTAL: ₱10,335 - ₱18,315 | BUDGET REMAINING: ₱10,665 - ₱2,685
+				</div>
+			</div>
+
+			<!-- DAY 4 -->
+			<div class="day-container">
+				<div class="day-header">
+					✈️ DAY 4 (Departure Day) - FINAL MEAL BEFORE 4PM FLIGHT
+				</div>
+
+				<!-- Day 4 Lunch Only -->
+				<div class="meal-section">
+					<div class="meal-header">🍽️ FINAL LUNCH (11:00 AM-1:00 PM)</div>
+					<div class="options-container">
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 1: Near Hotel (Easy Checkout)
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">STATION 3</span>
+								<span class="distance-badge">5min walk</span>
+								Close to hotel • No rush • Easy with luggage
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Mixed Platters</td>
+									<td class="unit-price">₱150</td>
+									<td class="quantity">8</td>
+									<td class="calculation">₱150 × 8</td>
+									<td class="subtotal">₱1,200</td>
+								</tr>
+								<tr>
+									<td class="item-name">Rice</td>
+									<td class="unit-price">₱15</td>
+									<td class="quantity">12</td>
+									<td class="calculation">₱15 × 12</td>
+									<td class="subtotal">₱180</td>
+								</tr>
+								<tr>
+									<td class="item-name">Final Buko drinks</td>
+									<td class="unit-price">₱50</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱50 × 10</td>
+									<td class="subtotal">₱500</td>
+								</tr>
+								<tr>
+									<td class="item-name">Travel snacks</td>
+									<td class="unit-price">₱120</td>
+									<td class="quantity">1</td>
+									<td class="calculation">₱120 × 1 pack</td>
+									<td class="subtotal">₱120</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,000</strong></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="option-card">
+							<div class="option-header">
+								OPTION 2: D'Mall Final Shopping + Eat
+							</div>
+							<div class="restaurant-info">
+								<span class="location-badge">D'MALL</span>
+								<span class="distance-badge">20min from hotel</span>
+								Final shopping • Souvenir area • Variety of food
+							</div>
+							<table class="food-table">
+								<tr class="table-header">
+									<td class="item-name">Item</td>
+									<td class="unit-price">Unit Price</td>
+									<td class="quantity">Qty</td>
+									<td class="calculation">Calculation</td>
+									<td class="subtotal">Subtotal</td>
+								</tr>
+								<tr>
+									<td class="item-name">Andok's Family Pack</td>
+									<td class="unit-price">₱600</td>
+									<td class="quantity">2</td>
+									<td class="calculation">₱600 × 2</td>
+									<td class="subtotal">₱1,200</td>
+								</tr>
+								<tr>
+									<td class="item-name">Halo-Mango Ice Cups</td>
+									<td class="unit-price">₱70</td>
+									<td class="quantity">10</td>
+									<td class="calculation">₱70 × 10</td>
+									<td class="subtotal">₱700</td>
+								</tr>
+								<tr>
+									<td class="item-name">Travel drinks & snacks</td>
+									<td class="unit-price">₱35</td>
+									<td class="quantity">15</td>
+									<td class="calculation">₱35 × 15</td>
+									<td class="subtotal">₱525</td>
+								</tr>
+								<tr>
+									<td class="item-name">Pasalubong budget</td>
+									<td class="unit-price">₱300</td>
+									<td class="quantity">1</td>
+									<td class="calculation">₱300 × 1</td>
+									<td class="subtotal">₱300</td>
+								</tr>
+								<tr class="total-row">
+									<td colspan="4"><strong>TOTAL FOR 10 PAX</strong></td>
+									<td><strong>₱2,725</strong></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<div class="budget-summary">
+					DAY 4 TOTAL: ₱2,000 - ₱2,725<br />
+					<strong>FINAL GRAND TOTAL: ₱12,335 - ₱21,040</strong><br />
+					BUDGET STATUS: ₱8,665 UNDER budget to ₱40 OVER budget
+				</div>
+			</div>
+
+			<!-- FINAL SUMMARY & TIPS -->
+			<div class="notes-section">
+				<h3>🎯 FINAL ACCURATE BUDGET BREAKDOWN:</h3>
+				<div class="budget-summary" style="margin: 15px 0">
+					<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+						<div>
+							<strong>📊 REALISTIC BUDGET RANGE:</strong><br />
+							• Total Budget: ₱21,000<br />
+							• <strong>Budget Option:</strong> ₱12,335 (₱8,665 saved!)<br />
+							• <strong>Mixed Option:</strong> ₱16,500 (₱4,500 saved)<br />
+							• <strong>Premium Option:</strong> ₱21,040 (₱40 over budget)
+						</div>
+						<div>
+							<strong>🏆 BEST VALUE MEALS:</strong><br />
+							• Jasper's Tapsilog: ₱1,100 for 10 pax<br />
+							• Station 3 Local Eateries: ₱1,090 for 10 pax<br />
+							• Street Food Dinners: ₱2,020 - ₱2,275
+						</div>
+					</div>
+				</div>
+
+				<h3>💡 KEY LEARNINGS FROM ACCURATE PRICING:</h3>
+				<ul>
+					<li>
+						<strong>Biggest Savings:</strong> Station 3 local eateries and
+						street food (₱30-50 per person meals possible)
+					</li>
+					<li>
+						<strong>Best Balance:</strong> Mix of Kolai Mangyan group meals
+						(₱2,550) with budget dinners
+					</li>
+					<li>
+						<strong>Premium Trap:</strong> Station 1 beach restaurants can cost
+						₱4,620 for 10 pax (over budget for one meal)
+					</li>
+					<li>
+						<strong>Service Charges:</strong> Add 10-12% to restaurant bills,
+						street food has none
+					</li>
+					<li>
+						<strong>Andok's Reality:</strong> ₱450 per whole chicken in Boracay
+						(higher than national ₱420)
+					</li>
+					<li>
+						<strong>Seafood Paluto:</strong> ₱2,500 total for fresh market
+						seafood cooked for 10 pax
+					</li>
+				</ul>
+
+				<h3>🧮 CALCULATION TIPS:</h3>
+				<ul>
+					<li>
+						<strong>Rice Rule:</strong> Budget ₱15-25 per cup of rice in
+						restaurants
+					</li>
+					<li>
+						<strong>Drinks Rule:</strong> Street vendors ₱20-25, restaurants
+						₱30-50, resorts ₱60-120
+					</li>
+					<li>
+						<strong>Sharing Rule:</strong> 1 whole chicken feeds 4-5 people, 1
+						large fish feeds 3-4 people
+					</li>
+					<li>
+						<strong>Group Meals:</strong> Kolai Mangyan's Bilao serves 8-10 pax
+						for ₱1,800-3,000
+					</li>
+					<li>
+						<strong>Service Charge Math:</strong> Always add 10-12% to
+						restaurant totals for final bill
+					</li>
+				</ul>
+
+				<h3>⚠️ BUDGET CONTROL STRATEGIES:</h3>
+				<ul>
+					<li>
+						<strong>Stick to Station 3:</strong> 40-50% cheaper than Station 1,
+						same food quality
+					</li>
+					<li>
+						<strong>Mix High-Low:</strong> One expensive meal balanced with 2-3
+						budget meals
+					</li>
+					<li>
+						<strong>Avoid Peak Hours:</strong> Some places charge more during
+						lunch/dinner rush
+					</li>
+					<li>
+						<strong>Cash is King:</strong> Many budget places don't accept
+						cards, bring small bills
+					</li>
+					<li>
+						<strong>Ask Before Ordering:</strong> Confirm prices, service
+						charges, and group discounts
+					</li>
+				</ul>
+
+				<div
+					style="
+						background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+						color: white;
+						padding: 15px;
+						border-radius: 8px;
+						text-align: center;
+						font-weight: bold;
+						margin-top: 20px;
+					">
+					🎉 NOW YOU HAVE ACCURATE, TRANSPARENT PRICING!
+					<br />Every calculation is clear: Unit Price × Quantity = Subtotal
+					🏝️🍽️
+				</div>
+			</div>
+		</div>
+	</body>
 </html>
